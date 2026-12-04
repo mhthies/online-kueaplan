@@ -1,4 +1,11 @@
 #!/bin/env python3
+# /// script
+# requires-python = ">=3.12"
+# dependencies = [
+#     "pytz",
+#     "pyyaml>=6.0.2,<7.0.0",
+# ]
+# ///
 import dataclasses
 import datetime
 import enum

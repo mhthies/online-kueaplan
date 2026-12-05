@@ -49,9 +49,9 @@
                                crate::web::ui::base_template::ConfigNavButton::Passphrases) }}
                     {{ navlink(base.url_for_event_endpoint("print_link_and_passphrase")?,
                                "file-earmark-fill",
-                               "Druckvorlagen",
+                               "Link-Aushang",
                                crate::data_store::auth_token::Privilege::ShowConfigArea,
-                               crate::web::ui::base_template::ConfigNavButton::PrintTemplates) }}
+                               crate::web::ui::base_template::ConfigNavButton::LinkPrintTemplate) }}
                 </ul>
             </nav>
         </div>

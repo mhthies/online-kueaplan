@@ -201,5 +201,5 @@ pub enum ConfigNavButton {
     Rooms,
     Passphrases,
     Announcements,
-    PrintTemplates,
+    LinkPrintTemplate,
 }

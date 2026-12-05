@@ -44,7 +44,7 @@ pub async fn print_link_and_passphrase(
             active_main_nav_button: Some(MainNavButton::Configuration),
         },
         base_config: BaseConfigTemplateContext {
-            active_nav_button: ConfigNavButton::PrintTemplates,
+            active_nav_button: ConfigNavButton::LinkPrintTemplate,
         },
         event: &event,
         passphrases: passphrases.as_ref(),

@@ -17,6 +17,7 @@ pub fn markdown(
                 .table(true)
                 .footnotes(true)
                 .underline(true)
+                .autolink(true)
                 .build(),
         )
         .render(comrak::options::Render::builder().escape(true).build())

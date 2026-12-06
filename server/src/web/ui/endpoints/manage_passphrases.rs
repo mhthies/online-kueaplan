@@ -1,4 +1,4 @@
-use crate::data_store::auth_token::Privilege;
+use crate::data_store::auth_token::{AccessRole, Privilege};
 use crate::data_store::models::{ExtendedEvent, Passphrase};
 use crate::web::AppState;
 use crate::web::ui::base_template::{

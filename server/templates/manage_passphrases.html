@@ -84,4 +84,79 @@
             </tbody>
         </table>
     </div>
+
+    <hr />
+    <div class="alert alert-secondary d-flex flex-row">
+        <div>
+            <i class="bi bi-info-circle fs-4" aria-hidden="true"></i>
+        </div>
+        <div class="flex-grow-1 inner-margin-fix ms-2">
+            <h2 class="fs-3">Hilfe</h2>
+            <p>
+                Die hier verwalteten Passphrasen gelten nur für die Veranstaltung {{ base.get_basic_event().expect("Page can only be loaded with event").title }}.
+                Jede Passphrase ist einer Rolle zugeordnet.
+                Der Login mit der Passphrase verleiht dem Benutzer die mit der Rolle verknüpften Zugriffsrechte:
+            </p>
+            <ul>
+                <li>{{self::format_access_role(&AccessRole::User)}}: Anzeigen des KüA-Plans, Einreichen von KüAs (wenn aktiviert)</li>
+                <li>{{self::format_access_role(&AccessRole::Orga)}}: Anzeigen des KüA-Plans, Anzeigen von Entwürfen und versteckten Einträgen, Bearbeiten von KüAs, Prüfen von eingereichten KüAs (wenn aktiviert), Bearbeiten von Bekanntmachungen, Bearbeiten von Orten und Kategorien</li>
+                <li>{{self::format_access_role(&AccessRole::Admin)}}: Wie {{self::format_access_role(&AccessRole::Orga)}} + Bearbeiten der Veranstaltungs-Metadaten, Bearbeiten der Passphrasen (diese Seite)</li>
+                <li>({{self::format_access_role(&AccessRole::SharableViewLink)}}: Anzeigen des KüA-Plans über Kalender-Links. <em>Vorgesehen zur Ableitung von anderen Rollen; s.u.</em>)
+            </ul>
+            <p>
+                {{self::format_access_role(&AccessRole::Admin)}}-Passphrasen selbst können hier nicht geändert werden.
+                Diese können nur vom Server-Admin mit dem Kommandozeilen-Befehl <code>kueaplan_server passphrase ...</code> bearbeitet werden.
+            </p>
+            <h3 class="fs-4">Abruf per Link</h3>
+            <p>
+                Die Rolle {{self::format_access_role(&AccessRole::SharableViewLink)}} erlaubt den Zugriff auf bestimmte Links, in denen der Zugriffs-Token in der URL enthalten ist, sodass kein expliziter Login notwendig ist.
+                Das ist notwendig, um die iCal/XML-Kalender-Links in Kalender-Apps nutzen zu können.
+                Diese Rolle sollte <u>nicht</u> durch eine Passphrase erlangt werden können, sondern nur von anderen Rollen <em>abgeleitet</em> werden können.
+                Eine solche <em>ableitbare</em> Rolle kann mit dem <span class="badge border"><i class="bi bi-plus-circle" aria-hidden="true"></i> <i class="bi bi-share"aria-hidden="true"></i><span class="visually-hidden">bleitbare Rolle für Abruf per Link hinzufügen</span></span>-Button hinzugefügt werden.
+            </p>
+            <p>
+                Damit die Seite <a href="{{ base.url_for_event_endpoint("calendar_link_overview")? }}">Links für Kalender-Apps</a> Kalender-Links mit passendem Token erzeugen kann, muss eine ableitbare {{self::format_access_role(&AccessRole::SharableViewLink)}}-Rolle für alle Benutzer vorhanden sein.
+                Daher sollte eine solche Rolle für jede Orga- und User-Passphrase angelegt werden.
+            </p>
+            <p>
+                Durch Ändern der Gültigkeit der {{self::format_access_role(&AccessRole::SharableViewLink)}}-Rollen ist es später möglich, alle erzeugten Kalender-Links für den KüA-Plan ungültig zu machen, ohne die Login-Passphrasen selbst ungültig zu machen.
+                Oder umgekehrt: Die normalen Login-Passphrasen können ungültig gemacht werden (z.B. um durch neue ersetzt werden), aber die (bislang) ableitbaren Abruf-per-Link-Rollen können gültig bleiben, sodass bereits erzeugte Kalender-Links ihre Gültigkeit behalten.
+            </p>
+            <h3 class="fs-4">Standard-Konfiguration</h3>
+            <p>
+                Die typische Konfiguration für eine Veranstaltung besteht aus einer Passphrase für Orgas, einer Passphrase für Teilis und jeweils einer Abruf-per-Link-Passphrase dazu:
+            </p>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th scope="col">Rolle</th>
+                    <th scope="col">Passphrase</th>
+                    <th scope="col">…</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr><td>{{self::format_access_role(&AccessRole::User)}}</td><td>*****</td><td>…</td></tr>
+                    <tr>
+                        <td>
+                            &emsp;<i class="bi bi-arrow-return-right text-secondary" title="ableitbar zu" aria-hidden="true"></i><span class="visually-hidden">ableitbar zu</span>
+                            {{self::format_access_role(&AccessRole::SharableViewLink)}}
+                        </td>
+                        <td></td>
+                        <td>…</td>
+                    </tr>
+                    <tr><td>{{self::format_access_role(&AccessRole::Orga)}}</td><td>*****</td><td>…</td></tr>
+                    <tr>
+                        <td>
+                            &emsp;<i class="bi bi-arrow-return-right text-secondary" title="ableitbar zu" aria-hidden="true"></i><span class="visually-hidden">ableitbar zu</span>
+                            {{self::format_access_role(&AccessRole::SharableViewLink)}}
+                        </td>
+                        <td></td>
+                        <td>…</td>
+                    </tr>
+                    <tr><td>{{self::format_access_role(&AccessRole::Admin)}}</td><td>*****</td><td>…</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
 {% endblock %}

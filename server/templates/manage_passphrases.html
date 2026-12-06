@@ -86,12 +86,12 @@
     </div>
 
     <hr />
-    <div class="alert alert-secondary d-flex flex-row">
+    <div class="alert alert-secondary d-flex flex-row" role="complementary" aria-labelledby="help-box-label">
         <div>
             <i class="bi bi-info-circle fs-4" aria-hidden="true"></i>
         </div>
         <div class="flex-grow-1 inner-margin-fix ms-2">
-            <h2 class="fs-3">Hilfe</h2>
+            <h2 class="fs-3" id="help-box-label">Hilfe</h2>
             <p>
                 Die hier verwalteten Passphrasen gelten nur für die Veranstaltung {{ base.get_basic_event().expect("Page can only be loaded with event").title }}.
                 Jede Passphrase ist einer Rolle zugeordnet.

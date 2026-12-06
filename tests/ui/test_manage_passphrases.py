@@ -38,14 +38,14 @@ def test_create_sharable_link_passphrase_for_admin(page: Page, reset_database: N
     page.get_by_role("link", name="Konfiguration").click()
     page.get_by_role("link", name="Passphrasen").click()
 
-    table_row = helpers.get_table_row_by_column_value(page, "Rolle", "Admin")
+    table_row = helpers.get_table_row_by_column_value(page.locator("table:not(.alert *)"), "Rolle", "Admin")
     expect(table_row).to_be_visible()
     actions_cell = helpers.get_table_cell_by_header(table_row, "Aktionen")
     actions_cell.get_by_role("link").and_(actions_cell.get_by_title("Abruf per Link hinzufügen")).click()
     page.get_by_role("button", name="Erstellen").click()
     expect(page.get_by_role("alert").filter(has_text="Erfolg")).to_be_visible()
 
-    page.get_by_role("link", name="Links für Kalender").click()
+    page.get_by_role("link", name="Links für Kalender").last.click()
     expect(page.get_by_role("textbox", name="iCal-Link")).to_be_visible()
 
 
@@ -60,7 +60,7 @@ def test_delete_user_passphrase(browser: Browser, reset_database: None) -> None:
     admin_page.get_by_role("link", name="Konfiguration").click()
     admin_page.get_by_role("link", name="Passphrasen").click()
 
-    table_row = helpers.get_table_row_by_column_value(admin_page, "Rolle", "User")
+    table_row = helpers.get_table_row_by_column_value(admin_page.locator("table:not(.alert *)"), "Rolle", "User")
     expect(table_row).to_be_visible()
     actions_cell = helpers.get_table_cell_by_header(table_row, "Aktionen")
     actions_cell.get_by_role("link", name="Passphrase löschen").click()
@@ -93,7 +93,7 @@ def test_invalidate_user_passphrase(browser: Browser, reset_database: None) -> N
     admin_page.get_by_role("link", name="Konfiguration").click()
     admin_page.get_by_role("link", name="Passphrasen").click()
 
-    table_row = helpers.get_table_row_by_column_value(admin_page, "Rolle", "User")
+    table_row = helpers.get_table_row_by_column_value(admin_page.locator("table:not(.alert *)"), "Rolle", "User")
     expect(table_row).to_be_visible()
     actions_cell = helpers.get_table_cell_by_header(table_row, "Aktionen")
     actions_cell.get_by_role("link", name="Passphrase löschen").click()
